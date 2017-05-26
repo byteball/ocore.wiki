@@ -1,16 +1,16 @@
 Chatbots communicate with users and offer various services.  The services are usually connected with payments.
 
-= Prerequisites
+# Prerequisites
 
 To run a chatbot, you need a headless node.  Headless nodes are full nodes by default. A subset of the functionality might work in light nodes too, but keep in mind that it was designed for full nodes only.
 
 Create a new node.js package for your bot.  You will definitely need modules from `byteballcore` (add it to your project's dependencies) and if you are going to send payments, you will also need `headless-byteball`.  Your `package.json` should list these dependencies:
 ```
-	"dependencies": {
-		"headless-byteball": "git+https://github.com/byteball/headless-byteball.git",
-		"byteballcore": "^0.2.33",
-		.....
-	}
+"dependencies": {
+	"headless-byteball": "git+https://github.com/byteball/headless-byteball.git",
+	"byteballcore": "^0.2.33",
+	.....
+}
 ```
 In your conf (conf.js or conf.json) specify your bot name and a pairing secret that will be part of your pairing code:
 ```
@@ -25,8 +25,13 @@ Publish this pairing code on your website as a link with `byteball:` scheme, use
 ```
 <a href="byteball:A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000">Chat with my test bot</a>
 ```
+If you need to inspect the DAG (most likely, you need) and see the details of any transaction, require the `db` module
+```
+var db = require('byteballcore/db.js');
+```
+and run any SQL queries on your copy of the Byteball database.  You can also add your custom tables.  Obviously, you don't want to modify any data outside your custom tables.
 
-= Receiving chat messages
+# Receiving chat messages
 
 To receive chat messages, subscribe to 'text' events on event bus:
 ```
@@ -37,13 +42,13 @@ eventBus.on('text', function(from_address, text){
 ```
 `from_address` is user's device address (not to be confused with payment addresses), `text` is his message.
 
-= Sending chat messages
+# Sending chat messages
 ```
 var device = require('byteballcore/device.js');
 device.sendMessageToDevice(user_device_address, 'text', 'Text message from bot to user');
 ```
 
-= Receiving pairing notifications
+# Receiving pairing notifications
 When a user pairs his device with your bot (e.g. by clicking the link to your bot), you receive a pairing notification and can welcome the user:
 ```
 eventBus.on('paired', function(from_address){
@@ -52,14 +57,14 @@ eventBus.on('paired', function(from_address){
 });
 ```
 
-= Commands
+# Commands
 To give access to predefined commands, format your responses this way:
 ```
 click this link: [Command name](command:command code)
 ```
 The user will see the text in square brackets "Command name", it will be highlighted as a link, and when the user clicks it, his app will send `command code` text to your bot.
 
-= Requesting payments
+# Requesting payments
 When you include a valid Byteball address anywhere in the text of your response to the user, the address will be automatically highlighted in the user's chat window, and after clicking it the user will be able to pay arbitrary amount of arbitrary asset to this address.
 
 When you want to request a specific amount of a specific asset, format your payment request this way:
@@ -77,7 +82,7 @@ walletDefinedByKeys.issueNextAddress(wallet, 0, function(objAddress){
 	device.sendMessageToDevice(user_device_address, 'text', "Please pay to "+byteball_address);
 });
 ```
-= Waiting for payments
+# Waiting for payments
 If you include a headless wallet
 ```
 var headlessWallet = require('headless-byteball');
@@ -90,7 +95,7 @@ eventBus.on('new_my_transactions', function(arrUnits){
 ```
 `arrUnits` is an array of units (more accurately, unit hashes) that contained any transaction involving your addresses.  The event `new_my_transactions` is triggered for outgoing transaction too, you should check if the new transaction credits one of the addresses you are expecting payments to.
 
-= Waiting for finality of payments
+# Waiting for finality of payments
 To get notified when any of your transactions become stable (confirmed), subscribe to `my_transactions_became_stable` event:
 ```
 eventBus.on('my_transactions_became_stable', function(arrUnits){
@@ -106,7 +111,7 @@ eventBus.on('mci_became_stable', function(mci){
 });
 ```
 
-= Sending payments
+# Sending payments
 
 To send payments, you need to include a headless wallet
 ```
