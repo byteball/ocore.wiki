@@ -216,3 +216,12 @@ var paymentRequestText = '[your share of payment to the contract]('+paymentReque
 device.sendMessageToDevice(correspondent.device_address, 'text', paymentRequestText);
 ```
 The user's wallet will parse this message, display the definition of the contract in a user readable form, and offer the user to pay the requested amount.  Your payment-waiting code will be called when the payment is seen on the DAG.
+
+# Code samples
+
+For working samples of code that implements the above functions, see the source code of existing chatbots:
+* [Faucet](https://github.com/byteball/byteball-faucet): sending payments
+* [BTC exchange](https://github.com/byteball/btc-exchange): sending and receiving payments
+* [Merchant](https://github.com/byteball/byteball-merchant): receiving payments without storage of private keys
+* [Internal asset exchange](https://github.com/byteball/byteball-exchange): offering contracts
+* [GUI wallet](https://github.com/byteball/byteball): not a bot, but you'll find code for offering contracts
