@@ -150,7 +150,7 @@ When you want to create a new smart contract with a user, your sequence is usual
 * you receive the payment notification and wait for it to get confirmed
 * after the payment is confirmed, the contract is fully funded
 
-Most steps are already familiar, we'll discuss creating and offering contracts below.  These two steps are similar to what happens in the GUI wallet when a user designs a new contract, for further details see https://github.com/byteball/byteball/blob/master/src/js/controllers/correspondentDevice.js#L289.
+Most steps are already familiar, we'll discuss creating and offering contracts below.  These two steps are similar to what happens in the GUI wallet when a user designs a new contract.  For further details see https://github.com/byteball/byteball/blob/master/src/js/controllers/correspondentDevice.js#L289.
 
 ## Creating contract definition
 Create a javascript object that defines the contract:
