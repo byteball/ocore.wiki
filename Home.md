@@ -1,1 +1,1 @@
-Welcome to the byteballcore wiki!
+https://github.com/byteball/byteballcore/wiki/Writing-chatbots-for-Byteball
