@@ -16,6 +16,8 @@ In your module, `require()` wallet.js even if you are not using any of its funct
 ```
 require('byteballcore/wallet.js');
 ```
+## Configuration
+
 In your conf (conf.js or conf.json) specify your bot name and a pairing secret that will be part of your pairing code:
 ```
 exports.deviceName = 'My test bot';
@@ -29,6 +31,9 @@ Publish this pairing code on your website as a link with `byteball:` scheme, use
 ```
 <a href="byteball:A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000">Chat with my test bot</a>
 ```
+
+## Database
+
 If you need to inspect the DAG (most likely, you need) and see the details of any transaction, require the `db` module
 ```
 var db = require('byteballcore/db.js');
@@ -195,7 +200,7 @@ If the address was successfully created, it was also already automatically sent 
 
 ## Sending a request for contract payment
 
-To request the user to pay his share to the contract, create this javascript object which contains both the payment request and the definition of the contract, encode the object in base64, and send it over to the user:
+To request the user to pay his share to the contract, create the belo javascript object `objPaymentRequest` which contains both the payment request and the definition of the contract, encode the object in base64, and send it over to the user:
 ```
 var arrPayments = [{address: shared_address, amount: peer_amount, asset: peerAsset}];
 var assocDefinitions = {};
