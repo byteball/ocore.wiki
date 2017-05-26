@@ -12,6 +12,10 @@ Create a new node.js package for your bot.  You will definitely need modules fro
 	.....
 }
 ```
+In your module, `require()` wallet.js even if you are not using any of its functions (it handles messages from the hub):
+```
+require('byteballcore/wallet.js');
+```
 In your conf (conf.js or conf.json) specify your bot name and a pairing secret that will be part of your pairing code:
 ```
 exports.deviceName = 'My test bot';
@@ -141,4 +145,69 @@ When you want to create a new smart contract with a user, your sequence is usual
 * you receive the payment notification and wait for it to get confirmed
 * after the payment is confirmed, the contract is fully funded
 
-Most steps are already familiar, we'll discuss creating and offering the contract below.
+Most steps are already familiar, we'll discuss creating and offering contracts below.  These two steps are similar to what happens in the GUI wallet when a user designs a new contract, for further details see https://github.com/byteball/byteball/blob/master/src/js/controllers/correspondentDevice.js#L289.
+
+## Creating contract definition
+Create a javascript object that defines the contract:
+```
+var arrDefinition = ['or', [
+	['and', [
+		['address', USERADDRESS],
+		conditions when user can unlock the contract
+	]],
+	['and', [
+		['address', MYADDRESS],
+		conditions when I can unlock the contract
+	]]
+]];
+```
+Create another object that describes the positions of your and user addresses in the above definition:
+```
+var device = require('byteballcore/device.js');
+var assocSignersByPath = {
+	'r.0.0': {
+		address: user_address,
+		member_signing_path: 'r', // unused, should be always 'r'
+		device_address: user_device_address
+	},
+	'r.1.0': {
+		address: my_address,
+		member_signing_path: 'r', // unused, should be always 'r'
+		device_address: device.getMyDeviceAddress()
+	}
+};
+```
+The keys of this object are `r` (from "root") followed by indexes into arrays in the definition's `or` and `and` conditions.  Since the conditions can be nested, there can be many indexes, they are separated by dot.
+
+Then you create the smart contract address:
+```
+var walletDefinedByAddresses = require('byteballcore/wallet_defined_by_addresses.js');
+walletDefinedByAddresses.createNewSharedAddress(arrDefinition, assocSignersByPath, {
+	ifError: function(err){
+		// handle error
+	},
+	ifOk: function(shared_address){
+		// new shared address created
+	}
+});
+```
+If the address was successfully created, it was also already automatically sent to the user, so the user's wallet will know it.
+
+## Sending a request for contract payment
+
+To request the user to pay his share to the contract, create this javascript object which contains both the payment request and the definition of the contract, encode the object in base64, and send it over to the user:
+```
+var arrPayments = [{address: shared_address, amount: peer_amount, asset: peerAsset}];
+var assocDefinitions = {};
+assocDefinitions[shared_address] = {
+	definition: arrDefinition,
+	signers: assocSignersByPath
+};
+var objPaymentRequest = {payments: arrPayments, definitions: assocDefinitions};
+var paymentJson = JSON.stringify(objPaymentRequest);
+var paymentJsonBase64 = Buffer(paymentJson).toString('base64');
+var paymentRequestCode = 'payment:'+paymentJsonBase64;
+var paymentRequestText = '[your share of payment to the contract]('+paymentRequestCode+')';
+device.sendMessageToDevice(correspondent.device_address, 'text', paymentRequestText);
+```
+The user's wallet will parse this message, display the definition of the contract in a user readable form, and offer the user to pay the requested amount.  Your payment-waiting code will be called when the payment is seen on the DAG.
