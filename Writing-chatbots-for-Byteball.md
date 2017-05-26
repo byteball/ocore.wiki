@@ -93,7 +93,7 @@ eventBus.on('new_my_transactions', function(arrUnits){
 	// react to receipt of payment(s)
 });
 ```
-`arrUnits` is an array of units (more accurately, unit hashes) that contained any transaction involving your addresses.  The event `new_my_transactions` is triggered for outgoing transaction too, you should check if the new transaction credits one of the addresses you are expecting payments to.
+`arrUnits` is an array of units (more accurately, unit hashes) that contained any transaction involving your addresses.  The event `new_my_transactions` is triggered for outgoing transactions too, you should check if the new transaction credits one of the addresses you are expecting payments to.
 
 # Waiting for finality of payments
 To get notified when any of your transactions become stable (confirmed), subscribe to `my_transactions_became_stable` event:
@@ -107,7 +107,8 @@ eventBus.on('my_transactions_became_stable', function(arrUnits){
 Alternatively, you can subscribe to event `mci_became_stable` which is emitted each time a new main chain index (MCI) becomes stable:
 ```
 eventBus.on('mci_became_stable', function(mci){
-	// check if there are any units you are interested in that had this MCI and react to their becoming stable
+	// check if there are any units you are interested in 
+	// that had this MCI and react to their becoming stable
 });
 ```
 
@@ -128,3 +129,16 @@ headlessWallet.issueChangeAddressAndSendPayment(asset, amount, user_byteball_add
 });
 ```
 `asset` is the asset you are paying in (`null` for bytes), `amount` is payment amount in the smallest units.  If the payment was successful, you get its `unit` in the callback and can save it or watch further events on this unit.
+
+# Offering smart contracts
+
+When you want to create a new smart contract with a user, your sequence is usually as follows:
+* you ask the user to send his payment address (it will be included in the contract)
+* you define a new contract using the user's address and your address as parties of the contract
+* you pay your share to the contract
+* at the same time, you send a specially formatted payment request (different from the payment request above) to the user to request his share.  You start waiting for the user's payment
+* the user views the contract definition in his wallet and agrees to pay
+* you receive the payment notification and wait for it to get confirmed
+* after the payment is confirmed, the contract is fully funded
+
+Most steps are already familiar, we'll discuss creating and offering the contract below.
