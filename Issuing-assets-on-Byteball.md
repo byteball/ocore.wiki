@@ -40,11 +40,11 @@ var asset = {
 ```
 `cap` is the total number of coins that can be issued (money supply).  If omitted, the number is unlimited.
 
-`is_private`: indicated whether the asset is private (such as blackbytes) or publicly traceable (similar to bytes).
+`is_private`: indicates whether the asset is private (such as blackbytes) or publicly traceable (similar to bytes).
 
 `is_transferrable`: indicates whether the asset can be freely transferred among arbitrary parties or all transfers should involve the definer address as either sender or recipient.  The latter can be useful e.g. for loyalty points that cannot be resold.
 
-`auto_destroy`: indicates whether the asset is destroyed when it is sent to definer address.
+`auto_destroy`: indicates whether the asset is destroyed when it is sent to the definer address.
 
 `fixed_denominations`: indicates whether the asset exists as coins (banknotes) of a limited set of denominations, similar to blackbytes.  If it is `true`, the definition must also include property `denominations`, which is an array of all denominations and the number of coins of that denomination:
 ```
@@ -72,9 +72,9 @@ var asset = {
 };
 ```
 
-`issued_by_definer_only`: indicates whether the asset can be issued only by definer address.  If `false`, anyone can issue the asset, in this case `cap` must be unlimited.
+`issued_by_definer_only`: indicates whether the asset can be issued only by the definer address.  If `false`, anyone can issue the asset, in this case `cap` must be unlimited.
 
-`cosigned_by_definer`: indicates whether each operation with the asset must be cosigned by the definer address.  Useful for regulated assets where the issuer (bank) wants to perform various compliance checks (such as the funds are not arrested by court order) prior to approving a transaction.
+`cosigned_by_definer`: indicates whether each operation with the asset must be cosigned by the definer address.  Useful for regulated assets where the issuer (bank) wants to perform various compliance checks (such as the funds are not arrested by a court order) prior to approving a transaction.
 
 `spender_attested`: indicates whether the spender of the asset must be attested by one of approved attestors.  Also useful for regulated assets e.g. to limit the access to the asset only to KYC'ed users.  If `true`, the definition must also include the list of approved attestor addresses:
 ```
@@ -84,3 +84,42 @@ var asset = {
 	attestors: ["ADDRESS1", "ADDRESS2"]
 };
 ```
+The definition can also include two optional properties `issue_condition` and `transfer_condition` which specify the restrictions when the asset can be issued and transferred.  They evaluate to a boolean and are coded in the same language as address definitions.
+```
+var asset = {
+	....
+	issue_condition: ["and", [
+		["has one", {what: "output", asset: "this asset"}],
+		["has", {what: "output", asset: "base", address: "MO7ZZIU5VXHRZGGHVSZWLWL64IEND5K2"}],
+		["has one equal", {
+			equal_fields: ["amount"], 
+			search_criteria: [{what: "output", asset: "base"}, {what: "output", asset: "this asset"}]
+		}]
+	]],
+	transfer_condition: ["and", [
+		["has one", {what: "output", asset: "this asset"}],
+		["has one equal", {
+			equal_fields: ["address", "amount"], 
+			search_criteria: [{what: "output", asset: "base"}, {what: "output", asset: "this asset"}]
+		}]
+	]]
+};
+```
+The above conditions stipulate that the newly defined asset can be issued if the issuer also sends equal amount of bytes to the address MO7ZZIU5VXHRZGGHVSZWLWL64IEND5K2, and it can be transferred if equal amount of bytes is transferred to the same address at the same time.
+
+# Asset ID
+
+After an asset is defined, the hash of the unit where it was defined becomes the unique ID of the asset.  The asset is referenced by this ID in future payments and definitions (smart contracts).  There are no user-assignable names of assets in the protocol, although off-chain registries can exist for convenience.
+
+# Issuance of a new asset
+
+The new asset can be issued after its definition is confirmed.  To issue, you need just to spend the asset from an address that is allowed to issue (usually `issued_by_definer_only: true`, in this case it is the definer address), and it will be issued automatically.
+
+You cannot use `wallet.sendMultiPayment()`, `headlessWallet.issueChangeAddressAndSendPayment()` and similar functions because they can do only transfers and they don't know about addresses that can issue new coins.  Instead, you have to use lower level functions:
+* `composeAndSaveDivisibleAssetPaymentJoint` from `byteballcore/divisible_asset.js`  
+* `composeAndSaveIndivisibleAssetPaymentJoint` from `byteballcore/indivisible_asset.js`
+See https://github.com/byteball/headless-byteball/blob/master/play/create_divisible_asset_payment.js and https://github.com/byteball/headless-byteball/blob/master/play/create_indivisible_asset_payment.js for examples.
+
+# Whitepaper
+
+For more details see chapter 24 in the [whitepaper](https://byteball.org/Byteball.pdf).
