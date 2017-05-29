@@ -113,7 +113,7 @@ After an asset is defined, the hash of the unit where it was defined becomes the
 
 # Issuance of a new asset
 
-The new asset can be issued after its definition is confirmed.  To issue, you need just to spend the asset from an address that is allowed to issue (usually `issued_by_definer_only: true`, in this case it is the definer address), and it will be issued automatically.
+The new asset can be issued after its definition is confirmed.  To issue, you need just to spend the asset from an address that is allowed to issue (usually `issued_by_definer_only: true`, in this case, it is the definer address), and it will be issued automatically.
 
 You cannot use `wallet.sendMultiPayment()`, `headlessWallet.issueChangeAddressAndSendPayment()` and similar functions because they can do only transfers and they don't know about addresses that can issue new coins.  Instead, you have to use lower level functions:
 * `composeAndSaveDivisibleAssetPaymentJoint` from `byteballcore/divisible_asset.js`  
@@ -122,4 +122,4 @@ See https://github.com/byteball/headless-byteball/blob/master/play/create_divisi
 
 # Whitepaper
 
-For more details see chapter 24 in the [whitepaper](https://byteball.org/Byteball.pdf).
+For more details see chapter 24 of the [whitepaper](https://byteball.org/Byteball.pdf).
