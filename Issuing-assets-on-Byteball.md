@@ -23,7 +23,7 @@ Then, call this function to create a new asset definition:
 var composer = require('byteballcore/composer.js');
 composer.composeAssetDefinitionJoint(my_address, asset, headlessWallet.signer, callbacks);
 ```
-Here `my_address` is your address you use to post the asset-defining message, the address must be funded to pay at least the transaction fees (about 1000 bytes).
+Here `my_address` is your address you use to post the asset-defining message.  The address must be funded to pay at least the transaction fees (about 1000 bytes).
 
 `asset` is a javascript object that describes the properties of your asset.  Here is an example:
 ```
