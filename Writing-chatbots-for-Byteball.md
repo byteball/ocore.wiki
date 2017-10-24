@@ -21,7 +21,7 @@ require('byteballcore/wallet.js');
 In your conf (conf.js or conf.json) specify your bot name and a pairing secret that will be part of your pairing code:
 ```
 exports.deviceName = 'My test bot';
-exports.permanent_paring_secret = '0000';
+exports.permanent_pairing_secret = '0000';
 ```
 When you start your node, it will print its full pairing code:
 ```
