@@ -37,7 +37,7 @@ The callback of `issueChangeAddressAndSendMultiPayment` and all similar function
 ```
 All the keys of the array have a `textcoin:` prefix, like in input parameters.
 
-If you are sending though any media other than email, you use `assocMnemonics` to find mnemonics generated for each output address (you would find it by the key `textcoin:ASDFGHJKL` in the example above) and then deliver them yourself.
+If you are sending though any media other than email, you use `assocMnemonics` to find mnemonics generated for each output address (in the example above, you would find it by the key `textcoin:ASDFGHJKL`) and then deliver them yourself.
 
 For example, if you are writing a Telegram bot that rewards users for certain actions, you create a clickable link by prefixing the mnemonic with `https://byteball.org/openapp.html#textcoin?`:
 ```
