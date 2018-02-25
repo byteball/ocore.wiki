@@ -3,3 +3,5 @@
 [Issuing assets on Byteball](https://github.com/byteball/byteballcore/wiki/Issuing-assets-on-Byteball)
 
 [Sending textcoins](https://github.com/byteball/byteballcore/wiki/Sending-textcoins)
+
+[Using attested private profiles](https://github.com/byteball/byteballcore/wiki/Using-attested-private-profiles)
