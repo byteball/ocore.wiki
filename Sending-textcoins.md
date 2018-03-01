@@ -39,9 +39,9 @@ All the keys of the array have a `textcoin:` prefix, like in input parameters.
 
 If you are sending though any media other than email, you use `assocMnemonics` to find mnemonics generated for each output address (in the example above, you would find it by the key `textcoin:ASDFGHJKL`) and then deliver them yourself.
 
-For example, if you are writing a Telegram bot that rewards users for certain actions, you create a clickable link by prefixing the mnemonic with `https://byteball.org/openapp.html#textcoin?`:
+For example, if you are writing a Telegram bot that rewards users for certain actions, you create a clickable link by prefixing the mnemonic with `https://byteball.org/#textcoin?`:
 ```
-https://byteball.org/openapp.html#textcoin?barely-album-remove-version-endorse-vocal-weasel-kitten-when-fit-elbow-crop
+https://byteball.org/#textcoin?barely-album-remove-version-endorse-vocal-weasel-kitten-when-fit-elbow-crop
 ```
 and send it in chat.
 
