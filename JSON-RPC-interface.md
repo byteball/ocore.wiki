@@ -1,6 +1,6 @@
 For exchanges, there is a specialized JSON RPC interface https://github.com/byteball/headless-byteball/wiki/Running-RPC-service.  However it is limited and exposes only those functions that the exchanges need.
 
-If you are developing a service and your programming language is node.js, your best option is to just `require()` the byteball modules that you need (most likely you need [headless-byteball](https://github.com/byteball/headless-byteball) and various modules inside [byteballcore](https://github.com/byteball/byteballcore).  This way, you'll also be running a byteball node in-process.
+If you are developing a service on Byteball and your programming language is node.js, your best option is to just `require()` the byteball modules that you need (most likely you need [headless-byteball](https://github.com/byteball/headless-byteball) and various modules inside [byteballcore](https://github.com/byteball/byteballcore).  This way, you'll also be running a byteball node in-process.
 
 If you are programming in another language, or you'd like to run your byteball node in a separate process, you can still access many of the functions of `headless-byteball` and `byteballcore` modules by creating a thin RPC wrapper around the required functions and then calling them via JSON-RPC.
 
