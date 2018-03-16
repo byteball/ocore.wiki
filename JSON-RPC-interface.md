@@ -11,12 +11,16 @@ var rpcify = require('rpcify');
 var headlessWallet = require('headless-byteball');  // this is a module whose methods you want to expose via RPC
 var balances = require('byteballcore/balances.js'); // another such module
 
-// start listening on RPC port
-rpcify.listen(6333, '127.0.0.1');
+eventBus.once('headless_wallet_ready', function(){  // most of these functions become available only after the passphrase is entered
 
-// expose some functions via RPC
-rpcify.expose(headlessWallet.issueChangeAddressAndSendPayment);
-rpcify.expose(balances.readBalance, true);
-rpcify.expose([headlessWallet.readFirstAddress, headlessWallet.readSingleWallet, headlessWallet.issueOrSelectAddressByIndex], true);
+	// start listening on RPC port
+	rpcify.listen(6333, '127.0.0.1');
+
+	// expose some functions via RPC
+	rpcify.expose(headlessWallet.issueChangeAddressAndSendPayment);
+	rpcify.expose(balances.readBalance, true);
+	rpcify.expose([headlessWallet.readFirstAddress, headlessWallet.readSingleWallet, headlessWallet.issueOrSelectAddressByIndex], true);
+
+});
 ```
 Start this module (which also includes a byteball node) and you'll be able to call the exposed functions via RPC from a program in any language.  See the documentation about [RPCify](https://github.com/byteball/rpcify) for more details.
