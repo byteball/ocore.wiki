@@ -7,3 +7,5 @@
 [Using attested private profiles](https://github.com/byteball/byteballcore/wiki/Using-attested-private-profiles)
 
 [JSON-RPC interface](https://github.com/byteball/byteballcore/wiki/JSON-RPC-interface)
+
+[Authenticating users on websites](https://github.com/byteball/byteballcore/wiki/Authenticating-users-on-websites)
