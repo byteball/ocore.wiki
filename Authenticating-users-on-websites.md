@@ -1,0 +1,1 @@
+You can allow users to signup/login on your site with their Byteball wallet, no passwords or usernames required.  See the guide https://steemit.com/byteball/@byteball.market/website-integration-with-byteball-wallets.
