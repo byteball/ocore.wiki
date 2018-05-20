@@ -27,10 +27,13 @@ When you start your node, it will print its full pairing code:
 ```
 ====== my pairing code: A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000
 ```
+The pairing code consists of your node's public key (device public key), hub address, and pairing secret (after #).
+
 Publish this pairing code on your website as a link with `byteball:` scheme, users will be able to open a chat with your bot by clicking your link (the link opens in their Byteball app and starts a chat):
 ```
 <a href="byteball:A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000">Chat with my test bot</a>
 ```
+You also need this pairing code to add your bot to the Bot Store.
 
 ## Database
 
@@ -60,11 +63,12 @@ device.sendMessageToDevice(user_device_address, 'text', 'Text message from bot t
 # Receiving pairing notifications
 When a user pairs his device with your bot (e.g. by clicking the link to your bot), you receive a pairing notification and can welcome the user:
 ```
-eventBus.on('paired', function(from_address){
+eventBus.on('paired', function(from_address, pairing_secret){
 	var device = require('byteballcore/device.js');
 	device.sendMessageToDevice(from_address, 'text', getMyWelcomeText());
 });
 ```
+The behavior of your event handler can depend on `pairing_secret`, the second argument of the event handler.  For example, you can have a one-time (non-permanent) pairing secret equal to session ID on your website; after the user clicks the pairing link and opens chat, you can link his chat session with his web session, see [Authenticating users on websites](https://github.com/byteball/byteballcore/wiki/Authenticating-users-on-websites).
 
 # Commands
 To give access to predefined commands, format your responses this way:
@@ -113,7 +117,7 @@ eventBus.on('my_transactions_became_stable', function(arrUnits){
 ```
 `arrUnits` is again the array of units that just became stable and they contained at least one transaction involving your addresses.
 
-Alternatively, you can subscribe to event `mci_became_stable` which is emitted each time a new main chain index (MCI) becomes stable:
+The above events work in both full and light nodes.  If your node is full, you can alternatively subscribe to event `mci_became_stable` which is emitted each time a new main chain index (MCI) becomes stable:
 ```
 eventBus.on('mci_became_stable', function(mci){
 	// check if there are any units you are interested in 
@@ -138,6 +142,8 @@ headlessWallet.issueChangeAddressAndSendPayment(asset, amount, user_byteball_add
 });
 ```
 `asset` is the asset you are paying in (`null` for bytes), `amount` is payment amount in the smallest units.  If the payment was successful, you get its `unit` in the callback and can save it or watch further events on this unit.
+
+There are many other functions for sending payments, for example sending multiple payments in multiple assets at the same time, see `exports` of https://github.com/byteball/headless-byteball/blob/master/start.js.
 
 # Offering smart contracts
 
@@ -200,7 +206,7 @@ If the address was successfully created, it was also already automatically sent 
 
 ## Sending a request for contract payment
 
-To request the user to pay his share to the contract, create the belo javascript object `objPaymentRequest` which contains both the payment request and the definition of the contract, encode the object in base64, and send it over to the user:
+To request the user to pay his share to the contract, create the below javascript object `objPaymentRequest` which contains both the payment request and the definition of the contract, encode the object in base64, and send it over to the user:
 ```
 var arrPayments = [{address: shared_address, amount: peer_amount, asset: peerAsset}];
 var assocDefinitions = {};
@@ -221,7 +227,8 @@ The user's wallet will parse this message, display the definition of the contrac
 
 For working samples of code that implements the above functions, see the source code of existing chatbots:
 * [Faucet](https://github.com/byteball/byteball-faucet): sending payments
-* [BTC exchange](https://github.com/byteball/btc-exchange): sending and receiving payments
+* [ICO bot](https://github.com/byteball/ico-bot): sending and receiving payments
 * [Merchant](https://github.com/byteball/byteball-merchant): receiving payments without storage of private keys
+* [Flight delay insurance](https://github.com/byteball/flight-delays-insurance): offering contracts
 * [Internal asset exchange](https://github.com/byteball/byteball-exchange): offering contracts
 * [GUI wallet](https://github.com/byteball/byteball): not a bot, but you'll find code for offering contracts
