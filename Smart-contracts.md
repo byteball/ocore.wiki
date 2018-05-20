@@ -116,13 +116,16 @@ which delegates signing to another address and is useful for building shared con
 
 A definition can reference a definition template:
 ```
-["definition template", ["hash of unit where the template was defined", {param1: "value1", param2: "value2"}] ]
+["definition template", [
+	"hash of unit where the template was defined",
+	{param1: "value1", param2: "value2"}
+]]
 ```
 The parameters specify values of variables to be replaced in the template. The template needs to be saved before (and as usual, be stable before use) with a special message type app="definition_template", the template itself is in message payload, and the template looks like normal definition but may include references to variables in the syntax @param1, @param2. Definition templates enable code reuse. They may in turn reference other templates.
 
 # Extrospection
 
-These clauses inspect data outside the current unit
+These clauses inspect data outside the current unit.
 
 ## in data feed
 
@@ -256,3 +259,10 @@ This clause evaluates to `true` if the sum of inputs or outputs that satisfy the
 }]
 ```
 The syntax for the filter is the same as for `has` clause.
+
+## mci
+
+```
+["mci", ">", 123456]
+```
+This clause evaluates to `true` if `last_ball_mci` of the current unit is greater than (other possible comparisons: `>=`, `<`, `<=`, `=`) than the specified value.  It can be useful to make the address spendable only after some point in the future and not rely on any timestamp oracles.
