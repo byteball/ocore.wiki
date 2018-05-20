@@ -109,7 +109,7 @@ The above conditions stipulate that the newly defined asset can be issued if the
 
 # Asset ID
 
-After an asset is defined, the hash of the unit where it was defined becomes the unique ID of the asset.  The asset is referenced by this ID in future payments and definitions (smart contracts).  There are no user-assignable names of assets in the protocol, although independent registries can exist for convenience.
+After an asset is defined, the hash of the unit where it was defined becomes the unique ID of the asset.  The asset is referenced by this ID in future payments and definitions (smart contracts).  There are no user-assignable names of assets in the protocol, but there are independent registries that link asset IDs to user-friendly names for a fee.  One such registry is https://byteball.market/.
 
 # Issuance of a new asset
 
@@ -119,6 +119,8 @@ You cannot use `wallet.sendMultiPayment()`, `headlessWallet.issueChangeAddressAn
 * `composeAndSaveDivisibleAssetPaymentJoint` from `byteballcore/divisible_asset.js`  
 * `composeAndSaveIndivisibleAssetPaymentJoint` from `byteballcore/indivisible_asset.js`
 See https://github.com/byteball/headless-byteball/blob/master/play/create_divisible_asset_payment.js and https://github.com/byteball/headless-byteball/blob/master/play/create_indivisible_asset_payment.js for examples.
+
+See an example of how an asset can be both defined and issued in a single script https://github.com/byteball/ico-bot/blob/master/scripts/issue_tokens.js
 
 # Whitepaper
 
