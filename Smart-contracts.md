@@ -4,6 +4,8 @@ The smart contract language is declarative, meaning that it expresses **what** c
 
 Money in Byteball is stored on addresses.  Address is just a hash (plus checksum) of an address definition, and the address definition is an expression in the Byteball smart contract language that evaluates to either `true` or `false`.
 
+## sig
+
 Here is an example of the simplest address definition that defines an address controlled by a single private key:
 ```
 ["sig",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
