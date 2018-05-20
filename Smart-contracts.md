@@ -6,7 +6,7 @@ Money in Byteball is stored on addresses.  Address is just a hash (plus checksum
 
 Here is an example of the simplest address definition that defines an address controlled by a single private key:
 ```
-["sig",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
+["**sig**",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
 ```
 The pubkey above is base64-encoded public key.  The expression evaluates to `true` if the signature provided with the transaction is valid and produced by the private key that corresponds to the above public key.  The address (checksummed hash in base32) corresponding to this definition is A2WWHN7755YZVMXCBLMFWRSLKSZJN3FU.
 
