@@ -165,3 +165,19 @@ The `has` clause evaluates to `true` if the transaction has at least one input o
 * `address`: address where the output is sent to or the input is spent from
 
 Similar clause `has one` has exactly the same syntax but evaluates to true if there is exactly one input or output that satisfies the search conditions.
+
+## has equal, has one equal
+
+The following requirement can also be included in a subdefinition:
+```
+["has equal", {
+	equal_fields: ["address", "amount"],
+	search_criteria: [
+		{what: "output", asset: "asset1", address: "ADDRESS IN BASE32"},
+		{what: "input", asset: "asset2", type: "issue", own_funds: true, address: "ANOTHER ADDRESS IN BASE32"}
+	]
+}]
+```
+It evaluates to `true` if there is at least one pair of inputs or outputs that satisfy the search criteria and the fields specified in `equal_fields` are equal.  The first element of the pair is searched by the first set of filters, the second by the second, and the syntax for the search conditions is the same as in `has` clause.
+
+A similar condition `has one equal` requires that there is exactly one such pair.
