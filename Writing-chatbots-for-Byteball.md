@@ -33,7 +33,7 @@ Publish this pairing code on your website as a link with `byteball:` scheme, use
 ```
 <a href="byteball:A2WMb6JEIrMhxVk+I0gIIW1vmM3ToKoLkNF8TqUV5UvX@byteball.org/bb#0000">Chat with my test bot</a>
 ```
-You also need this pairing code to add your bot to the Bot Store.
+You also need this pairing code to add your bot to the [Bot Store](https://medium.com/byteball/byteball-bot-store-has-launched-c546e9e38ab5).
 
 ## Database
 
