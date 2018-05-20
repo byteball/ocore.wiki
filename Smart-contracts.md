@@ -12,20 +12,16 @@ These clauses authenticate the author(s) of the unit.
 
 Here is an example of the simplest address definition that defines an address controlled by a single private key:
 ```
-["sig",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
+["sig", {"pubkey": "Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
 ```
 The pubkey above is base64-encoded public key.  The `sig` expression evaluates to `true` if the signature provided with the transaction is valid and produced by the private key that corresponds to the above public key.  The address (checksummed hash in base32) corresponding to this definition is A2WWHN7755YZVMXCBLMFWRSLKSZJN3FU.
 
-## address
+## hash
 
-A definition can contain reference to another address using `address` clause:
+This clause evaluates to `true` if the author supplies a preimage of the hash specified in the address definition.
 ```
-["and", [
-	["address", "ADDRESS 1 IN BASE32"],
-	["address", "ADDRESS 2 IN BASE32"]
-]]
+["hash", {"hash": "value of sha256 hash in base64"}]
 ```
-which delegates signing to another address and is useful for building shared control addresses (addresses controlled by several users in contracts).  This syntax gives the users the flexibility to change definitions of their own component addresses whenever they like, without bothering the other user.
 
 # Logical operators
 
@@ -93,6 +89,37 @@ Also, different conditions can be given different weights, of which a minimum is
 }]
 ```
 
+## not
+
+Subsequent conditions can be negated with `not` clause:
+```
+["not", ["in data feed", [["NOAA ADDRESS"], "wind_speed", ">", "200"]]]
+```
+Since it is legal to select very old parents (that didnâ€™t see the newer data feed posts), one usually combines negative conditions such as the above with the requirement that the timestamp is after a certain date.
+
+`sig`, `hash`, `address`, `cosigned by`, and `in merkle` cannot be negated.
+
+# References
+
+## address
+
+A definition can contain reference to another address using `address` clause:
+```
+["and", [
+	["address", "ADDRESS 1 IN BASE32"],
+	["address", "ADDRESS 2 IN BASE32"]
+]]
+```
+which delegates signing to another address and is useful for building shared control addresses (addresses controlled by several users in contracts).  This syntax gives the users the flexibility to change definitions of their own component addresses whenever they like, without bothering the other user.
+
+## definition template
+
+A definition can reference a definition template:
+```
+["definition template", ["hash of unit where the template was defined", {param1: "value1", param2: "value2"}] ]
+```
+The parameters specify values of variables to be replaced in the template. The template needs to be saved before (and as usual, be stable before use) with a special message type app="definition_template", the template itself is in message payload, and the template looks like normal definition but may include references to variables in the syntax @param1, @param2. Definition templates enable code reuse. They may in turn reference other templates.
+
 # Extrospection
 
 These clauses inspect data outside the current unit
@@ -139,6 +166,24 @@ Another example would be a customer who buys goods from a merchant but he doesnâ
 ]]
 ```
 The definition depends on the FedEx oracle that posts tracking numbers of all successfully delivered shipments.  If the shipment is delivered, the merchant will be able to unlock the money using the first condition.  If it is not delivered before the specified date, the customer can take his money back.  This example is somewhat crazy because it requires FedEx to post each and every shipment.  See `in merkle` clause below for a more practical way to achieve the same result.
+
+## in merkle
+
+`in merkle` is a more economical way to query the presence of a particular data entry in a large data set.  Instead of posting every data entry in a `data_feed` message, only the merkle root of the large data set is posted as a `data_feed`, and the signer has to provide the data entry and its merkle path:
+```
+["in merkle", [
+	["ADDRESS1", "ADDRESS2", ...],
+	"data feed name",
+	"expected value"
+]]
+```
+
+## seen address
+
+```
+["seen address", "ANOTHER ADDRESS IN BASE32"]
+```
+This clause evaluates to `true` if the specified address was sees as author in at least one past unit included in the last stable unit.
 
 # Introspection
 
@@ -195,3 +240,19 @@ The following requirement can also be included in a subdefinition:
 It evaluates to `true` if there is at least one pair of inputs or outputs that satisfy the search criteria and the fields specified in `equal_fields` are equal.  The first element of the pair is searched by the first set of filters, the second by the second, and the syntax for the search conditions is the same as in `has` clause.
 
 A similar condition `has one equal` requires that there is exactly one such pair.
+
+## sum
+
+This clause evaluates to `true` if the sum of inputs or outputs that satisfy the filter is equal, at least, or at most the target value.
+```
+["sum", {
+	filter: {
+		what: "input"|"output", asset: "asset or base", type: "transfer"|"issue", own_funds: true,
+		address: 'ADDRESS IN BASE32'
+	},
+	at_least: 120,
+	at_most: 130,
+	equals: 123
+}]
+```
+The syntax for the filter is the same as for `has` clause.
