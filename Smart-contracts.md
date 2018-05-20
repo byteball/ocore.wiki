@@ -4,6 +4,10 @@ The smart contract language is declarative, meaning that it expresses **what** c
 
 Money in Byteball is stored on addresses.  Address is just a hash (plus checksum) of an address definition, and the address definition is an expression in the Byteball smart contract language that evaluates to either `true` or `false`.
 
+# Authentication
+
+These clauses authenticate the author(s) of the unit.
+
 ## sig
 
 Here is an example of the simplest address definition that defines an address controlled by a single private key:
@@ -11,6 +15,19 @@ Here is an example of the simplest address definition that defines an address co
 ["sig",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
 ```
 The pubkey above is base64-encoded public key.  The `sig` expression evaluates to `true` if the signature provided with the transaction is valid and produced by the private key that corresponds to the above public key.  The address (checksummed hash in base32) corresponding to this definition is A2WWHN7755YZVMXCBLMFWRSLKSZJN3FU.
+
+## address
+
+A definition can contain reference to another address using `address` clause:
+```
+["and", [
+	["address", "ADDRESS 1 IN BASE32"],
+	["address", "ADDRESS 2 IN BASE32"]
+]]
+```
+which delegates signing to another address and is useful for building shared control addresses (addresses controlled by several users in contracts).  This syntax gives the users the flexibility to change definitions of their own component addresses whenever they like, without bothering the other user.
+
+# Logical operators
 
 ## and, or
 
@@ -76,23 +93,9 @@ Also, different conditions can be given different weights, of which a minimum is
 }]
 ```
 
-## address
+# Extrospection
 
-A definition can contain reference to another address using `address` clause:
-```
-["and", [
-	["address", "ADDRESS 1 IN BASE32"],
-	["address", "ADDRESS 2 IN BASE32"]
-]]
-```
-which delegates signing to another address and is useful for building shared control addresses (addresses controlled by several users in contracts).  This syntax gives the users the flexibility to change definitions of their own component addresses whenever they like, without bothering the other user.
-
-## cosigned by
-
-A subdefinition may require that the transaction be cosigned by another address:
-```
-["cosigned by", "ANOTHER ADDRESS IN BASE32"]
-```
+These clauses inspect data outside the current unit
 
 ## in data feed
 
@@ -136,6 +139,17 @@ Another example would be a customer who buys goods from a merchant but he doesnâ
 ]]
 ```
 The definition depends on the FedEx oracle that posts tracking numbers of all successfully delivered shipments.  If the shipment is delivered, the merchant will be able to unlock the money using the first condition.  If it is not delivered before the specified date, the customer can take his money back.  This example is somewhat crazy because it requires FedEx to post each and every shipment.  See `in merkle` clause below for a more practical way to achieve the same result.
+
+# Introspection
+
+These clauses inspect data within the current unit
+
+## cosigned by
+
+A subdefinition may require that the transaction be cosigned by another address:
+```
+["cosigned by", "ANOTHER ADDRESS IN BASE32"]
+```
 
 ## has, has one
 
