@@ -6,11 +6,11 @@ Money in Byteball is stored on addresses.  Address is just a hash (plus checksum
 
 Here is an example of the simplest address definition that defines an address controlled by a single private key:
 ```
-["**sig**",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
+["sig",{"pubkey":"Ald9tkgiUZQQ1djpZgv2ez7xf1ZvYAsTLhudhvn0931w"}]
 ```
-The pubkey above is base64-encoded public key.  The expression evaluates to `true` if the signature provided with the transaction is valid and produced by the private key that corresponds to the above public key.  The address (checksummed hash in base32) corresponding to this definition is A2WWHN7755YZVMXCBLMFWRSLKSZJN3FU.
+The pubkey above is base64-encoded public key.  The **sig** expression evaluates to `true` if the signature provided with the transaction is valid and produced by the private key that corresponds to the above public key.  The address (checksummed hash in base32) corresponding to this definition is A2WWHN7755YZVMXCBLMFWRSLKSZJN3FU.
 
-All expressions in this language evaluate to a boolean value, and multiple boolean subexpressions can be combined using boolean operators.  For example, this is a definition that requires two signatures:
+All expressions in this language evaluate to a boolean value, and multiple boolean subexpressions can be combined using boolean operators **and** and **or**.  For example, this is a definition that requires two signatures:
 ```
 ["and", [
 	["sig", {pubkey: "one pubkey in base64"}],
@@ -41,7 +41,7 @@ The conditions can be nested:
 	["sig", {pubkey: "smartphone pubkey"}]
 ]]
 ```
-A definition can require a minimum number of conditions to be true out of a larger set, for example, a 2-of-3 signature:
+A definition can require a minimum number of conditions to be true out of a larger set, for example, a 2-of-3 signature using **r of set**:
 ```
 ["r of set", {
 	required: 2,
@@ -54,7 +54,7 @@ A definition can require a minimum number of conditions to be true out of a larg
 ```
 ("r" stands for "required") which features both the security of two mandatory signatures and the reliability, so that in case one of the keys is lost, the address is still usable and can be used to change its definition and replace the lost 3rd key with a new one, or to move the funds to another address.
 
-Also, different conditions can be given different weights, of which a minimum is required:
+Also, different conditions can be given different weights, of which a minimum is required, by using **weighted and**:
 ```
 ["weighted and", {
 	required: 50,
@@ -66,7 +66,7 @@ Also, different conditions can be given different weights, of which a minimum is
 	]
 }]
 ```
-A definition can contain reference to another address:
+A definition can contain reference to another address using **address** clause:
 ```
 ["and", [
 	["address", "ADDRESS 1 IN BASE32"],
@@ -75,11 +75,11 @@ A definition can contain reference to another address:
 ```
 which delegates signing to another address and is useful for building shared control addresses (addresses controlled by several users in contracts).  This syntax gives the users the flexibility to change definitions of their own component addresses whenever they like, without bothering the other user.
 
-A subdefinition may require that the transaction be cosigned by another address:
+A subdefinition may require that the transaction be cosigned by another address by using **cosigned by** clause:
 ```
 ["cosigned by", "ANOTHER ADDRESS IN BASE32"]
 ```
-One very useful condition can be used to make queries about data previously stored in Byteball:
+**in data feed** clause can be used to make queries about data previously stored in Byteball:
 ```
 ["in data feed", [
 	["ADDRESS1", "ADDRESS2", …], 
@@ -88,7 +88,7 @@ One very useful condition can be used to make queries about data previously stor
 	"expected value"
 ]]
 ```
-This condition evaluates to true if there is at least one previous message stored in Byteball database that has "data feed name" equal to "expected value".  Instead of `=`, you can also use `>`, `<`, `>=`, `<=`, or `!=`  The data feed must be posted to Byteball decentralized database by one of the oracles whose addresses are "ADDRESS1", "ADDRESS2", ...  Since oracles post to the common database, we call them on-chain oracles.
+This condition evaluates to `true` if there is at least one previous message stored in Byteball database that has "data feed name" equal to "expected value".  Instead of `=`, you can also use `>`, `<`, `>=`, `<=`, or `!=`  The data feed must be posted to Byteball decentralized database by one of the oracles whose addresses are "ADDRESS1", "ADDRESS2", ...  Since oracles post to the common database, we call them on-chain oracles.
 
 On-chain oracles are a very powerful thing indeed.  For example, this address definition represents a binary option:
 ```
@@ -118,9 +118,9 @@ Another example would be a customer who buys goods from a merchant but he doesn�
 	]]
 ]]
 ```
-The definition depends on the FedEx oracle that posts tracking numbers of all successfully delivered shipments.  If the shipment is delivered, the merchant will be able to unlock the money using the first condition.  If it is not delivered before the specified date, the customer can take his money back.  This example is somewhat crazy because it requires FedEx to post each and every shipment.  See `in merkle` below for a more practical way to achieve the same result.
+The definition depends on the FedEx oracle that posts tracking numbers of all successfully delivered shipments.  If the shipment is delivered, the merchant will be able to unlock the money using the first condition.  If it is not delivered before the specified date, the customer can take his money back.  This example is somewhat crazy because it requires FedEx to post each and every shipment.  See **in merkle** below for a more practical way to achieve the same result.
 
-A definition can also include queries about the transaction itself, which can be used for example to code limit orders on a trustless exchange.  Assume that a user wants to buy 1,200 units of some asset for which he is willing to pay no more than 1,000 bytes (the native currency of Byteball).  Also, he is not willing to stay online all the time while he is waiting for a seller.  He would rather just post an order at an exchange and let it execute when a matching seller comes along.  He can create a limit order by sending 1,000 bytes to an address defined by this definition:
+A definition can also include queries about the transaction itself, which can be used for example to code limit orders on a trustless exchange.  Assume that a user wants to buy 1,200 units of some asset for which he is willing to pay no more than 1,000 bytes (the native currency of Byteball).  Also, he is not willing to stay online all the time while he is waiting for a seller.  He would rather just post an order at an exchange and let it execute when a matching seller comes along.  He can create a limit order by sending 1,000 bytes to an address defined by this definition, which makes use of **has** clause:
 ```
 ["or", [
 	["address", "USER ADDRESS"],
@@ -136,3 +136,13 @@ A definition can also include queries about the transaction itself, which can be
 ]]
 ```
 The first or-alternative lets the user take back his bytes whenever he likes, thus cancelling the order.  The second alternative delegates the exchange the right to spend the funds, provided that another output on the same transaction pays at least 1,200 units of the other asset to the user’s address.  The exchange would publicly list the order, a seller would find it, compose a transaction that exchanges assets, and sign it together with the exchange.  Note that the exchange does not receive arbitrary control over the user's funds, it can spend them only if it simultaneously pays the alternative asset to the user, while the user retains full control over his funds and can withdraw them from the contract when he likes.
+
+The **has** clause evaluates to `true` if the transaction has at least one input or output that satisfies all the set conditions:
+* `what`: `input` or `output`, required
+* `asset`: ID of asset (44-character string) or `base` for bytes
+* `type`: for inputs only, `transfer` or `issue`.  If specified, it searches only transfers or only issues
+* `own_funds`: for inputs only, `true` or `false`.  Set to `true` if there must be an input that spends funds stored on this address (the address can also sign a transaction but not spend anything, other cosigner addresses provide the funds)
+* `amount_at_least`, `amount_at_most`, `amount`: amount must be at least, at most, or exactly equal to the specified value
+* `address`: address where the output is sent to or the input is spent from
+
+Similar clause **has one** has exactly the same syntax but evaluates to true if there is exactly one input or output that satisfies the search conditions.
