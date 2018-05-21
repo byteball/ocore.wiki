@@ -129,7 +129,7 @@ The parameters specify values of variables to be replaced in the template. The t
 
 # Extrospection
 
-These clauses inspect data **outside** the current unit.
+These clauses inspect data **outside** of the current unit.
 
 ## in data feed
 
