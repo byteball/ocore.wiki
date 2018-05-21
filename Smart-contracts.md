@@ -199,6 +199,12 @@ This clause evaluates to `true` if the specified address was sees as author in a
 ```
 This clause evaluates to `true` if there was an input or output in the past (before last stable unit) that satisfies the specified condition.  The syntax for the search condition is the same as for `has` clause below.
 
+## seen definition change
+```
+["seen definition change", ["ADDRESS", "NEW DEFINITION CHASH"] ]
+```
+This clause evaluates to `true` if there was a definition change of the specified address and the c-hash (checksummed hash) of the new definition is equal to the specified value.
+
 # Introspection
 
 These clauses inspect data within the current unit
@@ -271,9 +277,16 @@ This clause evaluates to `true` if the sum of inputs or outputs that satisfy the
 ```
 The syntax for the filter is the same as for `has` clause.
 
+## has definition change
+```
+["has definition change", ["ADDRESS", "NEW DEFINITION CHASH"] ]
+```
+This clause evaluates to `true` if the unit has a definition change of the specified address and the c-hash (checksummed hash) of the new definition is equal to the specified value.
+
 ## mci
 
 ```
 ["mci", ">", 123456]
 ```
 This clause evaluates to `true` if `last_ball_mci` of the current unit is greater than (other possible comparisons: `>=`, `<`, `<=`, `=`) than the specified value.  It can be useful to make the address spendable only after some point in the future and not rely on any timestamp oracles.
+
