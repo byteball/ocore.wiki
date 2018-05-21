@@ -25,6 +25,8 @@ This clause evaluates to `true` if the author supplies a preimage of the hash sp
 
 # Logical operators
 
+These clauses allow to combine other conditions with logical operators.
+
 ## and, or
 
 All expressions in this language evaluate to a boolean value, and multiple boolean subexpressions can be combined using boolean operators `and` and `or`.  For example, this is a definition that requires two signatures:
@@ -101,6 +103,8 @@ Since it is legal to select very old parents (that didn’t see the newer data f
 
 # References
 
+These clauses redirect the evaluation of the subdefinition to something else.
+
 ## address
 
 A definition can contain reference to another address using `address` clause:
@@ -125,7 +129,7 @@ The parameters specify values of variables to be replaced in the template. The t
 
 # Extrospection
 
-These clauses inspect data outside the current unit.
+These clauses inspect data **outside** the current unit.
 
 ## in data feed
 
@@ -207,7 +211,7 @@ This clause evaluates to `true` if there was a definition change of the specifie
 
 # Introspection
 
-These clauses inspect data within the current unit
+These clauses inspect data **within** the current unit
 
 ## cosigned by
 
