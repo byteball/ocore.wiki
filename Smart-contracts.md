@@ -188,6 +188,17 @@ The definition depends on the FedEx oracle that posts tracking numbers of all su
 ```
 This clause evaluates to `true` if the specified address was sees as author in at least one past unit included in the last stable unit.
 
+## seen
+```
+["seen", {
+	what: "output",
+	address: "ADDRESS",
+	asset: "asset or base",
+	amount: 12345
+}]
+```
+This clause evaluates to `true` if there was an input or output in the past (before last stable unit) that satisfies the specified condition.  The syntax for the search condition is the same as for `has` clause below.
+
 # Introspection
 
 These clauses inspect data within the current unit
@@ -251,7 +262,7 @@ This clause evaluates to `true` if the sum of inputs or outputs that satisfy the
 ["sum", {
 	filter: {
 		what: "input"|"output", asset: "asset or base", type: "transfer"|"issue", own_funds: true,
-		address: 'ADDRESS IN BASE32'
+		address: "ADDRESS IN BASE32"
 	},
 	at_least: 120,
 	at_most: 130,
