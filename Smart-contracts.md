@@ -209,6 +209,20 @@ This clause evaluates to `true` if there was an input or output in the past (bef
 ```
 This clause evaluates to `true` if there was a definition change of the specified address and the c-hash (checksummed hash) of the new definition is equal to the specified value.
 
+## age
+```
+["age", [">", 1234]]
+```
+This clause evaluates to `true` if the age of all inputs spent from this address satisfies the specified condition.  The age is the difference between last ball mci and the input's mci.
+
+## attested
+```
+["attested", ["ADDRESS", ["ATTESTOR1", "ATTESTOR2", ...]]]
+```
+This clause evaluates to `true` if the specified address is attested by one of the listed attestors.  The address can also be "this address".
+
+
+
 # Introspection
 
 These clauses inspect data **within** the current unit
@@ -243,9 +257,8 @@ The `has` clause evaluates to `true` if the transaction has at least one input o
 * `what`: `input` or `output`, required
 * `asset`: ID of asset (44-character string) or `base` for bytes
 * `type`: for inputs only, `transfer` or `issue`.  If specified, it searches only transfers or only issues
-* `own_funds`: for inputs only, `true` or `false`.  Set to `true` if there must be an input that spends funds stored on this address (the address can also sign a transaction but not spend anything, other cosigner addresses provide the funds)
 * `amount_at_least`, `amount_at_most`, `amount`: amount must be at least, at most, or exactly equal to the specified value
-* `address`: address where the output is sent to or the input is spent from
+* `address`: address where the output is sent to or the input is spent from, can be literal address or "this address" or "other address"
 
 Similar clause `has one` has exactly the same syntax but evaluates to true if there is exactly one input or output that satisfies the search conditions.
 
@@ -257,7 +270,7 @@ The following requirement can also be included in a subdefinition:
 	equal_fields: ["address", "amount"],
 	search_criteria: [
 		{what: "output", asset: "asset1", address: "ADDRESS IN BASE32"},
-		{what: "input", asset: "asset2", type: "issue", own_funds: true, address: "ANOTHER ADDRESS IN BASE32"}
+		{what: "input", asset: "asset2", type: "issue", address: "ANOTHER ADDRESS IN BASE32"}
 	]
 }]
 ```
@@ -271,7 +284,7 @@ This clause evaluates to `true` if the sum of inputs or outputs that satisfy the
 ```
 ["sum", {
 	filter: {
-		what: "input"|"output", asset: "asset or base", type: "transfer"|"issue", own_funds: true,
+		what: "input"|"output", asset: "asset or base", type: "transfer"|"issue",
 		address: "ADDRESS IN BASE32"
 	},
 	at_least: 120,
