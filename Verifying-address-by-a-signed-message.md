@@ -1,4 +1,4 @@
-If you need to verify that a user owns a particular addres,s you can do it by offering to sign a message (you can also verify ownership of address by requesting a payment from this address, this method is more appropriate if you need to receive a payment anyway).
+If you need to verify that a user owns a particular address, you can do it by offering to sign a message (you can also verify ownership of address by requesting a payment from this address, this method is more appropriate if you need to receive a payment anyway).
 
 To request the user to sign a message, send this message in chat:
 ```
