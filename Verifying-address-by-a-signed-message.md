@@ -1,4 +1,4 @@
-If you need to verify that a user owns a particular address you can do it by offering to sign a message (you can also verify ownership of address by requesting a payment from this address, this method is more appropriate if you need to get a payment anyway).
+If you need to verify that a user owns a particular addres,s you can do it by offering to sign a message (you can also verify ownership of address by requesting a payment from this address, this method is more appropriate if you need to receive a payment anyway).
 
 To request the user to sign a message, send this message in chat:
 ```
@@ -44,3 +44,5 @@ The above code also checks that the user signed the correct message and with the
 	* `authentifiers`: (object) signatures for different signing paths
 
 To validate the message, call `validation.validateSignedMessage` as in the example above.
+
+Note that the challenge that you offer to sign must be both clear to the user and sufficiently unique.  The latter is required to prevent reuse of a previously saved signed message.
