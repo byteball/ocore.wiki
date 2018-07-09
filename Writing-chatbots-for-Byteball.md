@@ -223,6 +223,10 @@ device.sendMessageToDevice(correspondent.device_address, 'text', paymentRequestT
 ```
 The user's wallet will parse this message, display the definition of the contract in a user readable form, and offer the user to pay the requested amount.  Your payment-waiting code will be called when the payment is seen on the DAG.
 
+## Requesting to sign a message
+
+See https://github.com/byteball/byteballcore/wiki/Verifying-address-by-a-signed-message
+
 # Code samples
 
 For working samples of code that implements the above functions, see the source code of existing chatbots:
