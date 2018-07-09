@@ -227,6 +227,10 @@ The user's wallet will parse this message, display the definition of the contrac
 
 See https://github.com/byteball/byteballcore/wiki/Verifying-address-by-a-signed-message
 
+## Accepting private profiles
+
+See https://github.com/byteball/byteballcore/wiki/Using-attested-private-profiles
+
 # Code samples
 
 For working samples of code that implements the above functions, see the source code of existing chatbots:
