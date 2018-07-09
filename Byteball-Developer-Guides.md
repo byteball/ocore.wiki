@@ -6,6 +6,8 @@
 
 [Using attested private profiles](https://github.com/byteball/byteballcore/wiki/Using-attested-private-profiles)
 
+[Verifying address by a signed message](https://github.com/byteball/byteballcore/wiki/Verifying-address-by-a-signed-message)
+
 [Smart contracts](https://github.com/byteball/byteballcore/wiki/Smart-contracts)
 
 [JSON-RPC interface](https://github.com/byteball/byteballcore/wiki/JSON-RPC-interface)
