@@ -234,6 +234,7 @@ See https://github.com/byteball/byteballcore/wiki/Using-attested-private-profile
 # Code samples
 
 For working samples of code that implements the above functions, see the source code of existing chatbots:
+* [Bot example](https://github.com/byteball/bot-example): start from here
 * [Faucet](https://github.com/byteball/byteball-faucet): sending payments
 * [ICO bot](https://github.com/byteball/ico-bot): sending and receiving payments
 * [Merchant](https://github.com/byteball/byteball-merchant): receiving payments without storage of private keys
