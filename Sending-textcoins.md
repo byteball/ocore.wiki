@@ -49,4 +49,4 @@ If you are going to print a paper wallet from an ATM, you just print the mnemoni
 
 Example code in a Telegram bot that sends users textcoins for passing a quiz: https://github.com/byteball/telegram-quiz/blob/master/src/wallet.js
 
-Example code that creates a list of textcoins for subsequent mass sending (e.g. via Mailchimp): https://github.com/byteball/headless-byteball/blob/master/play/create_textcoins_list.js
+Example code that creates a list of textcoins for subsequent mass sending (e.g. [via MailChimp](https://medium.com/byteball-help/using-mailchimp-to-mass-send-payments-as-textcoins-5c1db06342e3)): https://github.com/byteball/headless-byteball/blob/master/play/create_textcoins_list.js
